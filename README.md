@@ -34,11 +34,11 @@ a definition, so the weather is the test: at a 5 °F tower approach it needs a
 19.2 °C wet bulb, and Des Moines is above that wet bulb for 1,291 hours a year.
 At the 1 % design wet bulb of 25.0 °C a tower makes 28 °C, where the same
 exchanger covers 40 % of peak duty and no PID setting recovers the batch. What
-saves it is a constraint controller that throttles the fill, costing 7.4 % of
-batch time.
+saves it is HC-203, a constraint controller that cuts the NEXT vessel's charge
+before inoculation — 84 % at that condition — for 0.277 % of a year's output.
 
 **Heat integration buys carbon, not margin.** Across 200,000 correlated price
-draws, EBITDA correlates with the natural-gas price at −0.011. The exchanger
+draws, EBITDA correlates with the ethanol price at +0.730 and with the natural-gas price at only −0.050, below corn oil (+0.267) and DDGS (+0.190) and level with corn (−0.046). The exchanger
 network that took the plant from 42,077 to 37,157 Btu/gal is worth
 3.8 gCO₂e/MJ and almost nothing in dollars. The case for it has to be made on
 carbon, not on this year's EBITDA.
@@ -70,12 +70,12 @@ part this design actually controls is steam: 26,560 Btu/gal against EPA's
 | Fermentation | 5 × 2,489 m³, 32 °C, 55 h, peak 4.1 MW |
 | Energy, whole plant | 37,157 Btu/gal with the exchanger network; 26,014 with a vacuum beer column and its 2.44 MW overhead compressor. Benchmarks: EPA 2007 32,330, USDA 2015 29,421, 2021 industry average 26,307 |
 | Steam alone | 17,278 Btu/gal; 7,028 under vacuum. Not comparable to the line above — it excludes the DDGS dryer |
-| Total investment | $183.7M (Class 4, ±30 %), $3.67 per annual gallon |
-| EBITDA | $24.9M/yr, 13.6 % on investment, 7.4 yr payback, on 23 Oct 2026 Iowa prices |
+| Total investment | $190.8M (Class 4, ±30 %), $3.82 per annual gallon. $7.1M of that came from a review: the cooling tower had been sized on one fermenter's 199 L/s rather than the plant's 895, and the molecular sieve priced on its 2,831 kg equilibrium capacity rather than the ~32,000 kg a 3.5 m bed holds |
+| EBITDA | $28.1M/yr, $0.5613/gal, 14.7 % on investment, 6.8 yr payback, on 23 Oct 2026 Iowa prices, with corn at the USDA plant input price of $4.37/bu |
 | Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 47.1 with the vacuum column |
 | With CO₂ capture | 21.0 gCO₂e/MJ — 78 % below, net of 2.0 MW of compression, and 45Q worth $12.3M/yr over twelve years |
-| NPV, P50 | −$4.4M without 45Q (IRR 9.6 %, P(loss) 51.8 %), +$69.4M with it (IRR 15.9 %, P(loss) 23.0 %). Capture compression costs $1.45M/yr for twenty years while the credit runs twelve, and the $85/t rate needs the §45Q(h) wage rules met — otherwise $17/t |
-| The price date | decides this more than the design. The same model: Oct 2026 Iowa average +$69.4M, Iowa east +$44.0M, December 2026 −$7.3M. A spot week is not an investment case; a forward strip is, and this project has none |
+| NPV, P50 | +$9.7M without 45Q (IRR 10.7 %, P(loss) 46.0 %), +$83.4M with it (IRR 16.7 %, P(loss) 18.4 %). Capture compression costs $1.45M/yr for twenty years while the credit runs twelve, and the $85/t rate needs the §45Q(h) wage rules met — otherwise $17/t |
+| The price date | decides this more than the design. The same model: with the credit, Oct 2026 Iowa average +$83.4M, Iowa east +$63.2M, December 2026 +$6.6M; without it only the October average clears, at +$9.7M against −$10.6M and −$67.2M. A spot week is not an investment case; a forward strip is, and this project has none |
 | Uncosted | the vacuum column's 2.44 MW compressor and its 3.92 m shell, $12.81M installed, and carbon-capture capital |
 
 ## Layout

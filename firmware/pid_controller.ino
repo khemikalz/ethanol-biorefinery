@@ -33,7 +33,8 @@
  * Hardware
  *   D2   DS18B20 on a 4.7 kohm pull-up, 10 bit (0.125 degC, 188 ms)
  *   D3   servo, needle valve on the cooling water line
- *   D5   solid state relay, 250 W disturbance heater, 1 Hz software PWM
+ *   D5   solid state relay, 250 W disturbance heater, 4 Hz software PWM
+ *        (one 250 ms window per controller sample; an earlier header said 1 Hz)
  *   D6   solid state relay, stirrer (on for the whole run)
  *   Serial 115200: CSV log, one line per sample
  *
@@ -78,6 +79,26 @@ const uint16_t TRIM_MS   = 1250;  // software dead time: 3.762 s total - 2.513 s
 // Corners run 1.0 and 5.0; the centre point runs 3.0.
 const float LAMBDA_MULT = 3.0;
 
+// ------------------------------------------------- startup
+// The valve position that BALANCES THE FIRST HEATER LOAD at the setpoint, one
+// per bath.  The run opens at 26.7 % of the 250 W peak, 66.8 W, and the coil
+// duty at the setpoint is (1 - exp(-UA/C))*C*(32 - T_bath) with C = 0.0418*v/100
+// kW/K, so the balance point moves with the bath: 13.1 % on 22.55 degC water,
+// 18.8 % on 25.39 and 34.7 % on 28.22.  An earlier version of this sketch
+// started every run at 50 % with a zero integral, so the tank was 31 to 37
+// points away from balance at t = 0 and the first half minute of every trace
+// was a startup transient that the IAE counted as part of the disturbance
+// response - and counted differently at each level of factor B, which is the
+// factor the design is measuring.
+const float VALVE_START[3] = { 13.11, 18.83, 34.70 };
+
+// How close to the setpoint the tank must sit, and for how long, before the
+// disturbance profile is allowed to start.  0.02 degC is a sixth of the
+// probe's 0.125 degC step, so in practice it means several consecutive
+// readings on the same step.
+const float    SETTLE_BAND = 0.02;    // degC
+const uint32_t SETTLE_MS   = 60000UL; // 60 s inside the band
+
 // ------------------------------------------------- disturbance profile
 // Phase 2 fermentation heat, 0.5 to 5.5 hr of a 55 hr batch, as a fraction of
 // the peak, at 47.8 x real time (5.0 hr of profile in 376 s). 21 points,
@@ -106,8 +127,10 @@ OneWire wire(PIN_PROBE);
 DallasTemperature probe(&wire);
 Servo valve;
 
-float integral = 0.0;
+float integral = 0.0;          // set in setup() to hold VALVE_START at zero error
 float valvePct = 50.0;
+bool  settled = false;         // false until the 60 s hold is met
+uint32_t inBandSince = 0;
 float Kc = 0.0;
 uint32_t runStart = 0, lastSample = 0, satSince = 0, heaterOffAt = 0;
 bool hcActive = false;
@@ -128,6 +151,11 @@ void setup() {
   digitalWrite(PIN_STIRRER, HIGH);   // stirrer on for the whole run
 
   Kc = TAU_S / (KP_BY_BATH[BATH_LEVEL] * (LAMBDA_MULT * THETA_S + THETA_S));
+  // Start the integral where the controller's output IS the balancing valve
+  // position at zero error: out = 50 + Kc*(e + I), so I = (v0 - 50)/Kc.
+  valvePct = VALVE_START[BATH_LEVEL];
+  integral = (valvePct - 50.0) / Kc;
+  valve.write((int)(valvePct * 1.8));
   for (uint8_t i = 0; i < 8; i++) buf[i] = SETPOINT;
 
   Serial.println(F("# phase 6 bench fermenter analogue"));
@@ -138,6 +166,11 @@ void setup() {
   Serial.print(F(" %/degC  tauI ")); Serial.print(TAU_S, 1);
   Serial.print(F(" s  HC-203 ")); Serial.println(HC_ENABLED ? F("on") : F("off"));
   Serial.println(F("t_s,temp_C,valve_pct,heater_W,hc_active"));
+
+  Serial.print(F("# settling: valve held at ")); Serial.print(valvePct, 2);
+  Serial.print(F(" %, heater off, until the tank is within "));
+  Serial.print(SETTLE_BAND, 2); Serial.print(F(" degC of setpoint for "));
+  Serial.print(SETTLE_MS / 1000UL); Serial.println(F(" s"));
 
   probe.requestTemperatures();
   runStart = lastSample = millis();
@@ -202,8 +235,26 @@ void loop() {
   }
   hcActive = HC_ENABLED && satSince != 0 && (now - satSince) >= HC_DELAY_MS;
 
-  // --------- disturbance heater: software PWM across one sample period,
-  // switched off in the fast path below so the loop never blocks
+  // --------- the run does not start until the tank has settled
+  if (!settled) {
+    if (fabs(measured - SETPOINT) <= SETTLE_BAND) {
+      if (inBandSince == 0) inBandSince = now;
+      if (now - inBandSince >= SETTLE_MS) {
+        settled = true;
+        runStart = now;                 // t = 0 is the end of the hold
+        integral = (valvePct - 50.0) / Kc;   // whatever balance it found
+        Serial.println(F("# settled: disturbance profile starts now"));
+      }
+    } else {
+      inBandSince = 0;
+    }
+    heaterOffAt = 0;                    // heater stays off while settling
+    digitalWrite(PIN_HEATER, LOW);
+    return;
+  }
+
+  // --------- disturbance heater: 250 ms software PWM window, one per sample
+  // (4 Hz), switched off in the fast path above so the loop never blocks
   float watts = HEATER_W * heatFraction(elapsed);
   if (hcActive) watts *= HC_CUT;
   heaterOffAt = now + (uint32_t)(SAMPLE_MS * watts / HEATER_W);
