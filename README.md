@@ -29,9 +29,13 @@ seven times the reboiler area.
 **The control problem is a utility problem.** The fermenter exchanger was sized
 without anyone stating the cooling-water supply temperature. Working backwards,
 the exchanger implies 22.0 °C and gives exactly the 3.00 °C of broth return
-swing the peak duty needs — zero margin at its own design point. At 28 °C it
-covers 40 % of peak duty and no PID setting recovers the batch. What saves it is
-a constraint controller that throttles the fill, costing 7.4 % of batch time.
+swing the peak duty needs — zero margin at its own design point. That 22.0 °C is
+a definition, so the weather is the test: at a 5 °F tower approach it needs a
+19.2 °C wet bulb, and Des Moines is above that wet bulb for 1,291 hours a year.
+At the 1 % design wet bulb of 25.0 °C a tower makes 28 °C, where the same
+exchanger covers 40 % of peak duty and no PID setting recovers the batch. What
+saves it is a constraint controller that throttles the fill, costing 7.4 % of
+batch time.
 
 **Heat integration buys carbon, not margin.** Across 200,000 correlated price
 draws, EBITDA correlates with the natural-gas price at −0.011. The exchanger
@@ -58,11 +62,11 @@ interesting aside and becomes the result the project rests on.
 | Fermentation | 5 × 2,489 m³, 32 °C, 55 h, peak 4.1 MW |
 | Energy, whole plant | 37,157 Btu/gal with the exchanger network; 24,697 with a vacuum beer column. EPA 2007 state of the art is 32,330 |
 | Steam alone | 17,278 Btu/gal; 7,028 under vacuum. Not comparable to the line above — it excludes the DDGS dryer |
-| Total investment | $183.0M (Class 4, ±30 %), $3.66 per annual gallon |
-| EBITDA | $16.1M/yr, 8.75 % on investment |
+| Total investment | $183.7M (Class 4, ±30 %), $3.67 per annual gallon |
+| EBITDA | $13.0M/yr, 7.06 % on investment |
 | Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 45.0 with the vacuum column |
 | With CO₂ capture | 19.3 gCO₂e/MJ — 80 % below, and 45Q worth $12.3M/yr |
-| NPV, P50 | −$62.5M without 45Q, +$20.0M with it |
+| NPV, P50 | −$83.1M without 45Q, −$0.6M with it: the credit only brings it to break even |
 
 ## Layout
 
@@ -143,8 +147,9 @@ cells in every workbook. So are the CEPCI index (875, estimated after the index
 went behind a paywall at 798.8), the corn oil price, and the upstream emission
 factors for gas and grid power. Section 9 of the report lists all of them.
 
-Still to do: converge the columns in Aspen Plus; size the cooling tower, which
-settles both the 22 °C basis and the 28 °C summer case; heat integrate the
+Still to do: converge the columns in Aspen Plus; size the cooling tower, whose
+approach temperature is the last assumption behind the 22 °C basis and the
+28 °C summer case; heat integrate the
 evaporator train; get vendor quotes for the centrifuge, the DDGS dryer and the
 sieve bed depth; cost carbon capture, which decides whether the project is
 financeable; and build the rig.
