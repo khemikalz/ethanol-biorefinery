@@ -19,10 +19,16 @@
  * same rule the phase 5 simulation used.
  *
  * HC-203 is the constraint controller from the phase 5 functional spec. When
- * the valve has been wide open for HC_DELAY_MS it cuts the disturbance heater,
- * which on the plant means throttling the fermenter fill. It trades batch time
- * for temperature, and the experiment is there to find out whether that trade
- * is worth making.
+ * the valve has been wide open for HC_DELAY_MS it cuts the disturbance heater.
+ * THAT IS A STAND-IN, NOT THE PLANT'S LEVER. On the plant HC-203 does not
+ * throttle anything during a batch - the heat comes from the yeast and there is
+ * nothing to throttle. It reads the 24 h tower forecast and sets the NEXT
+ * vessel's charge before inoculation: 100 % up to 27 degC supply, 94 % at 28,
+ * 81 % at 29, 68 % at 30. Cutting the bench heater is the only lever a heated
+ * bath has, and it reproduces the SIGN and SIZE of the temperature benefit
+ * (3.353 -> 0.433 degC) but not the cost, which on the plant is forgone output,
+ * 0.134 % of a year. An earlier revision of this header said HC-203 throttles
+ * the fermenter fill; it does not.
  *
  * Hardware
  *   D2   DS18B20 on a 4.7 kohm pull-up, 10 bit (0.125 degC, 188 ms)
@@ -74,7 +80,8 @@ const float LAMBDA_MULT = 3.0;
 
 // ------------------------------------------------- disturbance profile
 // Phase 2 fermentation heat, 0.5 to 5.5 hr of a 55 hr batch, as a fraction of
-// the peak, at 46.6 x real time. 21 points, linearly interpolated.
+// the peak, at 47.8 x real time (5.0 hr of profile in 376 s). 21 points,
+// linearly interpolated. An earlier revision said 46.6 x.
 const uint32_t RUN_MS   = 376000UL;  // 6.27 min, must be 32 bit
 const uint16_t HEATER_W = 250;     // peak electrical watts
 const uint8_t  NPROF    = 21;

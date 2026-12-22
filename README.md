@@ -50,7 +50,7 @@ reboilers. Counted properly, the plant uses 37,157 Btu/gal against 26,307 for
 the 2021 industry average across 60-plus dry mills, and its carbon intensity is
 54.6 gCO₂e/MJ against a 51.4 fleet average. **The design is 41 % above a modern
 plant on fuel and slightly worse than the fleet on carbon.** What recovers it is
-the vacuum beer column, once its overhead compressor is paid for: 25,986 Btu/gal
+the vacuum beer column, once its overhead compressor is paid for: 26,014 Btu/gal
 and 47.1 gCO₂e/MJ, 50.9 % below gasoline
 — about par with a 2021 plant rather than comfortably ahead of it. That option
 stops being an interesting aside and becomes the result the project rests on.
@@ -68,14 +68,15 @@ part this design actually controls is steam: 26,560 Btu/gal against EPA's
 | Ethanol | 50.0 MM gal/yr denatured, 330 d/yr |
 | Corn | 1,364 t/day, 2.82 gal/bu |
 | Fermentation | 5 × 2,489 m³, 32 °C, 55 h, peak 4.1 MW |
-| Energy, whole plant | 37,157 Btu/gal with the exchanger network; 25,986 with a vacuum beer column and its 2.4 MW overhead compressor. Benchmarks: EPA 2007 32,330, USDA 2015 29,421, 2021 industry average 26,307 |
+| Energy, whole plant | 37,157 Btu/gal with the exchanger network; 26,014 with a vacuum beer column and its 2.44 MW overhead compressor. Benchmarks: EPA 2007 32,330, USDA 2015 29,421, 2021 industry average 26,307 |
 | Steam alone | 17,278 Btu/gal; 7,028 under vacuum. Not comparable to the line above — it excludes the DDGS dryer |
 | Total investment | $183.7M (Class 4, ±30 %), $3.67 per annual gallon |
-| EBITDA | $13.0M/yr, 7.06 % on investment |
+| EBITDA | $24.9M/yr, 13.6 % on investment, 7.4 yr payback, on 23 Oct 2026 Iowa prices |
 | Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 47.1 with the vacuum column |
 | With CO₂ capture | 21.0 gCO₂e/MJ — 78 % below, net of 2.0 MW of compression, and 45Q worth $12.3M/yr over twelve years |
-| NPV, P50 | −$83.1M without 45Q, −$9.3M with it (IRR 9.1 %, P(loss) 54.2 %): the credit nearly closes the gap and does not close it, because capturing the CO₂ costs $1.45M/yr of compression power for twenty years while the credit runs twelve |
-| Uncosted | the vacuum column's 2.4 MW compressor and its 3.94 m shell, about $12.8M installed, and carbon-capture capital |
+| NPV, P50 | −$4.4M without 45Q (IRR 9.6 %, P(loss) 51.8 %), +$69.4M with it (IRR 15.9 %, P(loss) 23.0 %). Capture compression costs $1.45M/yr for twenty years while the credit runs twelve, and the $85/t rate needs the §45Q(h) wage rules met — otherwise $17/t |
+| The price date | decides this more than the design. The same model: Oct 2026 Iowa average +$69.4M, Iowa east +$44.0M, December 2026 −$7.3M. A spot week is not an investment case; a forward strip is, and this project has none |
+| Uncosted | the vacuum column's 2.44 MW compressor and its 3.92 m shell, $12.81M installed, and carbon-capture capital |
 
 ## Layout
 
