@@ -46,12 +46,19 @@ carbon, not on this year's EBITDA.
 **The DDGS dryer decides the carbon intensity, and it was missing.** The energy
 ladder in this project was built on steam alone and left out the stillage
 evaporators and the DDGS dryer, which between them burn 27.9 MW — more than the
-reboilers. Counted properly, the plant uses 37,157 Btu/gal against EPA's 32,330
-for a state-of-the-art dry mill of this size, and its carbon intensity is
-54.6 gCO₂e/MJ against a 51.4 fleet average. **The design is slightly worse than
-the fleet, not better.** What recovers it is the vacuum beer column: 24,697
-Btu/gal and 45.0 gCO₂e/MJ, 53.1 % below gasoline. That option stops being an
-interesting aside and becomes the result the project rests on.
+reboilers. Counted properly, the plant uses 37,157 Btu/gal against 26,307 for
+the 2021 industry average across 60-plus dry mills, and its carbon intensity is
+54.6 gCO₂e/MJ against a 51.4 fleet average. **The design is 41 % above a modern
+plant on fuel and slightly worse than the fleet on carbon.** What recovers it is
+the vacuum beer column: 24,697 Btu/gal and 45.0 gCO₂e/MJ, 53.1 % below gasoline
+— about par with a 2021 plant rather than comfortably ahead of it. That option
+stops being an interesting aside and becomes the result the project rests on.
+
+One caveat on that comparison, because it matters. This plant's dryer duty is
+built from EPA's own 10,500 Btu/gal, so the dryer term lands within 1 % of EPA's
+by construction and 28 % of any comparison of totals is EPA against itself. The
+part this design actually controls is steam: 26,560 Btu/gal against EPA's
+21,830, 22 % high. That narrower claim is the one that survives scrutiny.
 
 ## Headline numbers
 
@@ -60,7 +67,7 @@ interesting aside and becomes the result the project rests on.
 | Ethanol | 50.0 MM gal/yr denatured, 330 d/yr |
 | Corn | 1,364 t/day, 2.82 gal/bu |
 | Fermentation | 5 × 2,489 m³, 32 °C, 55 h, peak 4.1 MW |
-| Energy, whole plant | 37,157 Btu/gal with the exchanger network; 24,697 with a vacuum beer column. EPA 2007 state of the art is 32,330 |
+| Energy, whole plant | 37,157 Btu/gal with the exchanger network; 24,697 with a vacuum beer column. Benchmarks: EPA 2007 32,330, USDA 2015 29,421, 2021 industry average 26,307 |
 | Steam alone | 17,278 Btu/gal; 7,028 under vacuum. Not comparable to the line above — it excludes the DDGS dryer |
 | Total investment | $183.7M (Class 4, ±30 %), $3.67 per annual gallon |
 | EBITDA | $13.0M/yr, 7.06 % on investment |
