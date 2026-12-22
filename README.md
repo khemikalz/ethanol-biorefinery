@@ -17,7 +17,7 @@ nine figures.
 
 ---
 
-## Three results worth reading for
+## Four results worth reading for
 
 **The pinch lands exactly on the rectifier condenser.** At ΔT<sub>min</sub> = 10 °C
 the pinch sits at 78.39 °C hot / 68.39 °C cold, which is the rectifier
@@ -35,9 +35,19 @@ a constraint controller that throttles the fill, costing 7.4 % of batch time.
 
 **Heat integration buys carbon, not margin.** Across 200,000 correlated price
 draws, EBITDA correlates with the natural-gas price at −0.011. The exchanger
-network that took the plant from 23,083 to 17,278 Btu/gal is worth
-5.6 gCO₂e/MJ and almost nothing in dollars. The case for it has to be made on
+network that took the plant from 42,077 to 37,157 Btu/gal is worth
+3.8 gCO₂e/MJ and almost nothing in dollars. The case for it has to be made on
 carbon, not on this year's EBITDA.
+
+**The DDGS dryer decides the carbon intensity, and it was missing.** The energy
+ladder in this project was built on steam alone and left out the stillage
+evaporators and the DDGS dryer, which between them burn 27.9 MW — more than the
+reboilers. Counted properly, the plant uses 37,157 Btu/gal against EPA's 32,330
+for a state-of-the-art dry mill of this size, and its carbon intensity is
+54.6 gCO₂e/MJ against a 51.4 fleet average. **The design is slightly worse than
+the fleet, not better.** What recovers it is the vacuum beer column: 24,697
+Btu/gal and 45.0 gCO₂e/MJ, 53.1 % below gasoline. That option stops being an
+interesting aside and becomes the result the project rests on.
 
 ## Headline numbers
 
@@ -46,11 +56,12 @@ carbon, not on this year's EBITDA.
 | Ethanol | 50.0 MM gal/yr denatured, 330 d/yr |
 | Corn | 1,364 t/day, 2.82 gal/bu |
 | Fermentation | 5 × 2,489 m³, 32 °C, 55 h, peak 4.1 MW |
-| Steam | 17,278 Btu/gal with the exchanger network; 7,028 with a vacuum beer column |
-| Total investment | $183M (Class 4, ±30 %) |
+| Energy, whole plant | 37,157 Btu/gal with the exchanger network; 24,697 with a vacuum beer column. EPA 2007 state of the art is 32,330 |
+| Steam alone | 17,278 Btu/gal; 7,028 under vacuum. Not comparable to the line above — it excludes the DDGS dryer |
+| Total investment | $183.0M (Class 4, ±30 %), $3.66 per annual gallon |
 | EBITDA | $16.1M/yr, 8.75 % on investment |
-| Carbon intensity | 42.2 gCO₂e/MJ — 56.1 % below the 96 gasoline baseline |
-| With CO₂ capture | 6.8 gCO₂e/MJ — 93 % below, and 45Q worth $12.3M/yr |
+| Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 45.0 with the vacuum column |
+| With CO₂ capture | 19.3 gCO₂e/MJ — 80 % below, and 45Q worth $12.3M/yr |
 | NPV, P50 | −$62.5M without 45Q, +$20.0M with it |
 
 ## Layout
@@ -73,6 +84,8 @@ src/         scripts that draw the block flow diagram and the article figures
 | 5 Control design | `05-control-design.xlsx` | `04-control-loops.ipynb`, `05-pid-drawings.ipynb` |
 | 6 Bench test design | `06-bench-test-design.xlsx` | `06-bench-rig.ipynb` |
 | 7 Carbon and economics | `07-carbon-and-economics.xlsx` | `07-carbon-and-economics.ipynb` |
+| 8 Decanter centrifuge | `08-centrifuge-design.xlsx` | `08-centrifuge.ipynb` |
+| 9 Virtual experiment | `09-virtual-experiment.xlsx` | `09-virtual-experiment.ipynb` |
 
 ## Running the notebooks
 
@@ -81,7 +94,8 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Each notebook is self-contained and runs top to bottom. They need SciPy; they
+Each notebook is self-contained and runs top to bottom, with its outputs
+saved as committed. They need SciPy; they
 read nothing from the workbooks, so a notebook and its workbook are two
 independent routes to the same numbers, which is how they check each other.
 
@@ -97,7 +111,29 @@ The apparatus has not been built. `docs/lab-article.pdf` is written in journal
 format with every response in two columns — a prediction from the model, and a
 blank for the measurement.
 
+The error budget divides into a part that varies run to run (0.061) and a part
+fixed by the hardware once built (0.058). Only the first falls as 1/√k, so
+running each corner twice — fourteen runs instead of ten — resolves the
+curvature that valve saturation produces, with no extra instrument.
+
 ![Bench design](figures/07-bench-design.png)
+
+## The same experiment, run on the model
+
+Because the rig does not exist, the designed experiment was also run on the
+plant model itself, with instrument error added so that the factorial analysis
+means what it would mean on real hardware: four factors at three levels, 81
+design points, run twice.
+
+Controller tuning turns out not to be a lever at all — over a sevenfold range
+in λ/θ its effect does not clear the minimum significant effect for any
+response. Cooling-water temperature dominates, cooler area is second, and their
+interaction is two thirds of the latter: a one-factor sweep puts the knee at
+21 °C, and below it area buys nothing. The third best of all 81 points is the
+design exactly as drawn, which sits right at that knee with no margin for
+warmer water.
+
+![Virtual experiment](figures/09-virtual-experiment.png)
 
 ## What is assumed, and what is open
 
