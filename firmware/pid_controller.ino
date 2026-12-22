@@ -50,7 +50,11 @@ const uint8_t PIN_STIRRER = 6;
 const float SETPOINT   = 32.00;   // degC
 const float TAU_S      = 154.1;   // s   open-loop time constant, MCp / (eps*C)
 const float THETA_S    = 3.762;   // s   dead time the rig must show
-const float KP_PROCESS = 0.1598;  // degC per % valve, at the 50 % design point
+const float KP_PROCESS = 0.0622;  // degC per % valve, at the CENTRE bath, 25.39 degC.
+                                  // It is 0.0889 on the 22.55 degC bath and 0.0355 on
+                                  // the 28.22 degC one, so Kc runs 115 / 165 / 288 %/degC
+                                  // at lambda = 3 theta.  An earlier version carried
+                                  // 0.1598, the gain at the superseded 15 degC level.
 const uint32_t SAMPLE_MS = 250;   // controller sample time
 const uint16_t TRIM_MS   = 1250;  // software dead time: 3.762 s total - 2.513 s hardware
                                   // 5 samples exactly, which is why the water charge is 975 mL

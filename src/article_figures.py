@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, FancyArrow
 
-sys.path.insert(0, "/tmp/art")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bench_rig as B
 
 try:
@@ -80,7 +80,7 @@ def schematic(path="fig1_rig.png"):
     ax.text(64, 70, "DS18B20, 10 bit", fontsize=PT, va="center")
     ax.text(31, 72.5, "0\u2013100 % valve", fontsize=PT, color=BL,
             ha="center", va="bottom")
-    ax.text(14, 30, "cooling water\nbath, 15 or 24 \u00b0C", fontsize=PT,
+    ax.text(16, 30, "cooling water bath\n22.6 or 28.2 \u00b0C", fontsize=PT,
             ha="center", va="top", color=BL)
     ax.text(84, 38, "drain", fontsize=PT, ha="center", va="center", color=BL)
     ax.text(70, 30, "3 m \u00d7 6.35 mm\nCu coil", fontsize=PT, va="center", color=BL)
@@ -108,8 +108,8 @@ def fig_runs(path="fig2_runs.png"):
     fig, ax = plt.subplots(figsize=(W1C, 2.5))
     fig.subplots_adjust(left=0.165, right=0.975, top=0.90, bottom=0.185)
     cols = {"(1)": "#6B6B6B", "a": "#B0B0B0", "b": "#C44E52", "ab": "#1F4E99"}
-    names = {"(1)": "(1)  \u03bb=1\u03b8, 15 \u00b0C", "a": "a  \u03bb=5\u03b8, 15 \u00b0C",
-             "b": "b  \u03bb=1\u03b8, 24 \u00b0C", "ab": "ab  \u03bb=5\u03b8, 24 \u00b0C"}
+    names = {"(1)": "(1)  \u03bb=1\u03b8, 22.6 \u00b0C", "a": "a  \u03bb=5\u03b8, 22.6 \u00b0C",
+             "b": "b  \u03bb=1\u03b8, 28.2 \u00b0C", "ab": "ab  \u03bb=5\u03b8, 28.2 \u00b0C"}
     for lab, _, _, am, bm in B.CORNERS:
         r = B.run(am, bm, trace=True)
         ax.plot(r["tr"][:, 0], r["tr"][:, 1], color=cols[lab],
@@ -157,10 +157,11 @@ def fig_interaction(path="fig4_interaction.png"):
             lw=1.3, marker="o", ms=4)
     ax.plot([-1, 1], [Y["b"]["iae"], Y["ab"]["iae"]], color="#C44E52",
             lw=1.3, marker="o", ms=4)
-    ax.text(1.06, Y["a"]["iae"], "15 \u00b0C", color="#6B6B6B", fontsize=7, va="center")
-    ax.text(1.06, Y["ab"]["iae"], "24 \u00b0C", color="#C44E52", fontsize=7, va="center")
+    ax.text(1.06, Y["a"]["iae"], "22.6 \u00b0C", color="#6B6B6B", fontsize=7, va="center")
+    ax.text(1.06, Y["ab"]["iae"], "28.2 \u00b0C", color="#C44E52", fontsize=7, va="center")
     ax.plot([0], [K1], marker="s", ms=6, mfc="none", mec="#7B2D8E", mew=1.4, ls="none")
-    ax.plot([0], [cm], marker="D", ms=5, color="#1F4E99", ls="none")
+    ax.errorbar([0], [cm], yerr=CLIM, fmt="D", ms=5, color="#1F4E99",
+                ecolor="#1F4E99", elinewidth=1.0, capsize=3.0, ls="none")
     ax.annotate("", xy=(0, cm), xytext=(0, K1),
                 arrowprops=dict(arrowstyle="<->", color="#6B6B6B", lw=0.8))
     ax.text(0.07, K1, "model %.2f" % K1, fontsize=6.5, color="#7B2D8E", va="bottom")

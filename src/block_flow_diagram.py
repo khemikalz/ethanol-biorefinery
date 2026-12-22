@@ -52,7 +52,7 @@ ax.text((xs[0]+xs[1])/2, Y + 7.0, "1,364 t/day corn", ha="center", fontsize=PT, 
 ax.text((xs[1]+xs[2])/2, Y + 7.0, "153 m\u00b3/hr mash", ha="center", fontsize=PT, color=GY)
 ax.text((xs[2]+xs[3])/2, Y + 7.0, "159 t/hr beer\n11.7 wt % EtOH", ha="center",
         fontsize=PT, color=GY, linespacing=1.2)
-ax.text((xs[3]+xs[4])/2, Y + 7.0, "40 wt %", ha="center", fontsize=PT, color=GY)
+ax.text((xs[3]+xs[4])/2, Y + 7.0, "45 wt %", ha="center", fontsize=PT, color=GY)
 ax.text((xs[4]+xs[5])/2, Y + 7.0, "91 wt %", ha="center", fontsize=PT, color=GY)
 
 # product out
@@ -66,7 +66,7 @@ ax.text(xs[2] + 1.5, Y + BH/2 + 9.8, "CO\u2082  144,298 t/yr\n(biogenic, near pu
         ha="center", va="bottom", fontsize=PT, color=BL, linespacing=1.2)
 
 # fermenter cooling
-ax.text(xs[2] - 12.0, Y - 8.5, "5,581 kW\ncooling", ha="center", va="top",
+ax.text(xs[2] - 12.0, Y - 8.5, "5,993 kW\ncooling", ha="center", va="top",
         fontsize=PT, color=BL, linespacing=1.2)
 arrow(xs[2] - 12.0, Y - 13.0, xs[2] - 4.0, Y - BH/2, color=BL)
 
@@ -102,8 +102,9 @@ arrow(bx[3] - BW/2, Y2, 2, Y2)
 ax.text(2, Y2 + 3.0, "DDGS", ha="left", va="bottom", fontsize=PT, color=INK)
 
 # utility note
-ax.text(53, 46, "Steam to the two reboilers and the dryer:\n31,155 kW after the "
-                "five-exchanger network (17,278 Btu/gal)",
+ax.text(53, 46, "Steam to the two reboilers, 31,155 kW after the five-exchanger network;\n"
+                "the evaporators take a further 8,245 kW of steam, and the DDGS\n"
+                "dryer is DIRECTLY FIRED at 19,051 kW, not steam heated",
         ha="center", va="center", fontsize=PT, color=GY, style="italic",
         linespacing=1.3)
 

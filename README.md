@@ -50,7 +50,8 @@ reboilers. Counted properly, the plant uses 37,157 Btu/gal against 26,307 for
 the 2021 industry average across 60-plus dry mills, and its carbon intensity is
 54.6 gCO₂e/MJ against a 51.4 fleet average. **The design is 41 % above a modern
 plant on fuel and slightly worse than the fleet on carbon.** What recovers it is
-the vacuum beer column: 24,697 Btu/gal and 45.0 gCO₂e/MJ, 53.1 % below gasoline
+the vacuum beer column, once its overhead compressor is paid for: 25,986 Btu/gal
+and 47.1 gCO₂e/MJ, 50.9 % below gasoline
 — about par with a 2021 plant rather than comfortably ahead of it. That option
 stops being an interesting aside and becomes the result the project rests on.
 
@@ -67,12 +68,12 @@ part this design actually controls is steam: 26,560 Btu/gal against EPA's
 | Ethanol | 50.0 MM gal/yr denatured, 330 d/yr |
 | Corn | 1,364 t/day, 2.82 gal/bu |
 | Fermentation | 5 × 2,489 m³, 32 °C, 55 h, peak 4.1 MW |
-| Energy, whole plant | 37,157 Btu/gal with the exchanger network; 24,697 with a vacuum beer column. Benchmarks: EPA 2007 32,330, USDA 2015 29,421, 2021 industry average 26,307 |
+| Energy, whole plant | 37,157 Btu/gal with the exchanger network; 25,986 with a vacuum beer column and its 2.4 MW overhead compressor. Benchmarks: EPA 2007 32,330, USDA 2015 29,421, 2021 industry average 26,307 |
 | Steam alone | 17,278 Btu/gal; 7,028 under vacuum. Not comparable to the line above — it excludes the DDGS dryer |
 | Total investment | $183.7M (Class 4, ±30 %), $3.67 per annual gallon |
 | EBITDA | $13.0M/yr, 7.06 % on investment |
-| Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 45.0 with the vacuum column |
-| With CO₂ capture | 19.3 gCO₂e/MJ — 80 % below, and 45Q worth $12.3M/yr |
+| Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 47.1 with the vacuum column |
+| With CO₂ capture | 21.0 gCO₂e/MJ — 78 % below, net of 2.0 MW of compression, and 45Q worth $12.3M/yr over twelve years |
 | NPV, P50 | −$83.1M without 45Q, −$0.6M with it: the credit only brings it to break even |
 
 ## Layout
@@ -115,7 +116,7 @@ independent routes to the same numbers, which is how they check each other.
 Phase 6 designs a 975 mL stirred tank matched to the 2,000 m³ plant fermenter by
 one dimensionless group, θ/τ = 0.0244, so a 6.27 min run reproduces five hours
 of a 55 h batch driven by the plant's own computed heat-release curve. Ten runs
-of a 2² factorial fit in a 93 minute laboratory session, for a $359 bill of
+of a 2² factorial fit in a 93 minute laboratory session, for a $398 bill of
 materials.
 
 The apparatus has not been built. `docs/lab-article.pdf` is written in journal
