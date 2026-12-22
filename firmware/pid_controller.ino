@@ -1,0 +1,204 @@
+/*
+ * Phase 6 - bench fermenter analogue, temperature controller
+ * Ethanol biorefinery resume project
+ *
+ * Holds a 1 L stirred water tank at 32.00 degC against a heat profile taken
+ * from the phase 2 fermentation kinetics, by throttling cooling water through
+ * a copper coil with a servo-driven needle valve.
+ *
+ * The rig is sized so that dead time over time constant matches the plant
+ * fermenter: theta/tau = 0.0244. tau = 154.1 s, so theta must be 3.762 s.
+ * The hardware supplies 2.513 s of that; TRIM_MS below supplies 1.250 s, five
+ * whole samples. The water charge is 975 mL, not a round litre, precisely so
+ * that the trim comes out a whole number of samples.
+ *
+ * Controller: PI, lambda (IMC) tuned, direct acting.
+ *     Kc = tau / (Kp * (lambda + theta)),  tauI = tau
+ * Direct acting because the valve cools: PV above setpoint opens it.
+ * Integration is suspended whenever the output is clamped (anti-windup), the
+ * same rule the phase 5 simulation used.
+ *
+ * HC-203 is the constraint controller from the phase 5 functional spec. When
+ * the valve has been wide open for HC_DELAY_MS it cuts the disturbance heater,
+ * which on the plant means throttling the fermenter fill. It trades batch time
+ * for temperature, and the experiment is there to find out whether that trade
+ * is worth making.
+ *
+ * Hardware
+ *   D2   DS18B20 on a 4.7 kohm pull-up, 10 bit (0.125 degC, 188 ms)
+ *   D3   servo, needle valve on the cooling water line
+ *   D5   solid state relay, 250 W disturbance heater, 1 Hz software PWM
+ *   D6   solid state relay, stirrer (on for the whole run)
+ *   Serial 115200: CSV log, one line per sample
+ *
+ * SAFETY. The heater must never run dry. HIGH_TEMP_TRIP cuts it at 40 degC and
+ * a missing or failed probe cuts it too. Do not defeat either. Mains-powered
+ * heaters belong on a GFCI outlet; keep every connection above the water line.
+ */
+
+#include <OneWire.h>
+#include <DallasTemperature.h>
+#include <Servo.h>
+
+// ----------------------------------------------------------------- pins
+const uint8_t PIN_PROBE   = 2;
+const uint8_t PIN_VALVE   = 3;
+const uint8_t PIN_HEATER  = 5;
+const uint8_t PIN_STIRRER = 6;
+
+// ----------------------------------------------------- rig constants
+const float SETPOINT   = 32.00;   // degC
+const float TAU_S      = 154.1;   // s   open-loop time constant, MCp / (eps*C)
+const float THETA_S    = 3.762;   // s   dead time the rig must show
+const float KP_PROCESS = 0.1598;  // degC per % valve, at the 50 % design point
+const uint32_t SAMPLE_MS = 250;   // controller sample time
+const uint16_t TRIM_MS   = 1250;  // software dead time: 3.762 s total - 2.513 s hardware
+                                  // 5 samples exactly, which is why the water charge is 975 mL
+
+// factor A of the design: lambda as a multiple of theta.
+// Corners run 1.0 and 5.0; the centre point runs 3.0.
+const float LAMBDA_MULT = 3.0;
+
+// ------------------------------------------------- disturbance profile
+// Phase 2 fermentation heat, 0.5 to 5.5 hr of a 55 hr batch, as a fraction of
+// the peak, at 46.6 x real time. 21 points, linearly interpolated.
+const uint32_t RUN_MS   = 376000UL;  // 6.27 min, must be 32 bit
+const uint16_t HEATER_W = 250;     // peak electrical watts
+const uint8_t  NPROF    = 21;
+const float PROFILE[NPROF] PROGMEM = {
+  0.2672f, 0.3267f, 0.3825f, 0.4368f, 0.4903f, 0.5431f, 0.5947f,
+  0.6448f, 0.6926f, 0.7377f, 0.7795f, 0.8176f, 0.8516f, 0.8815f,
+  0.9072f, 0.9289f, 0.9468f, 0.9612f, 0.9727f, 0.9816f, 0.9884f
+};
+
+// ------------------------------------------------- HC-203 constraint control
+const bool     HC_ENABLED  = false;  // the on/off comparison runs this both ways
+const float    HC_TRIGGER  = 99.0;   // % valve position that counts as wide open
+const uint32_t HC_DELAY_MS = 0;      // none, so the rig matches the model exactly;
+                                     // add one only if the valve chatters on noise
+const float    HC_CUT      = 0.55;   // fraction of heat left when it acts
+
+// ------------------------------------------------------------- safety
+const float HIGH_TEMP_TRIP = 40.0;   // degC, hard heater cut-off
+const float PROBE_FAIL     = -100.0; // DS18B20 returns -127 when absent
+
+OneWire wire(PIN_PROBE);
+DallasTemperature probe(&wire);
+Servo valve;
+
+float integral = 0.0;
+float valvePct = 50.0;
+float Kc = 0.0;
+uint32_t runStart = 0, lastSample = 0, satSince = 0, heaterOffAt = 0;
+bool hcActive = false;
+
+// delay buffer: TRIM_MS of past measurements, one slot per sample
+const uint8_t NBUF = (TRIM_MS / SAMPLE_MS) + 1;   // 6 slots -> 5 samples of delay
+float buf[8];
+uint8_t head = 0;
+
+void setup() {
+  Serial.begin(115200);
+  probe.begin();
+  probe.setResolution(10);           // 0.125 degC, 188 ms conversion
+  probe.setWaitForConversion(false); // do not block the sample loop
+  valve.attach(PIN_VALVE);
+  pinMode(PIN_HEATER, OUTPUT);
+  pinMode(PIN_STIRRER, OUTPUT);
+  digitalWrite(PIN_STIRRER, HIGH);   // stirrer on for the whole run
+
+  Kc = TAU_S / (KP_PROCESS * (LAMBDA_MULT * THETA_S + THETA_S));
+  for (uint8_t i = 0; i < 8; i++) buf[i] = SETPOINT;
+
+  Serial.println(F("# phase 6 bench fermenter analogue"));
+  Serial.print(F("# lambda/theta ")); Serial.print(LAMBDA_MULT, 1);
+  Serial.print(F("  Kc ")); Serial.print(Kc, 2);
+  Serial.print(F(" %/degC  tauI ")); Serial.print(TAU_S, 1);
+  Serial.print(F(" s  HC-203 ")); Serial.println(HC_ENABLED ? F("on") : F("off"));
+  Serial.println(F("t_s,temp_C,valve_pct,heater_W,hc_active"));
+
+  probe.requestTemperatures();
+  runStart = lastSample = millis();
+}
+
+// linear interpolation into the phase 2 heat profile
+float heatFraction(uint32_t elapsed) {
+  if (elapsed >= RUN_MS) return pgm_read_float(&PROFILE[NPROF - 1]);
+  float x = (float)elapsed / RUN_MS * (NPROF - 1);
+  uint8_t i = (uint8_t)x;
+  float f = x - i;
+  float a = pgm_read_float(&PROFILE[i]);
+  float b = pgm_read_float(&PROFILE[min(i + 1, NPROF - 1)]);
+  return a + f * (b - a);
+}
+
+void loop() {
+  uint32_t now = millis();
+
+  // fast path, every pass: end the heater's on-time and watch the trip
+  if (heaterOffAt && (int32_t)(now - heaterOffAt) >= 0) {
+    digitalWrite(PIN_HEATER, LOW);
+    heaterOffAt = 0;
+  }
+  if (now - lastSample < SAMPLE_MS) {
+    return;
+  }
+  lastSample += SAMPLE_MS;
+  uint32_t elapsed = now - runStart;
+
+  float temp = probe.getTempCByIndex(0);
+  probe.requestTemperatures();          // start the next conversion now
+
+  // --------- safety first, before any control decision
+  if (temp < PROBE_FAIL || temp > HIGH_TEMP_TRIP) {
+    digitalWrite(PIN_HEATER, LOW);
+    valve.write(180);                   // valve full open
+    Serial.println(F("# TRIP: probe failed or over temperature, heater off"));
+    while (true) { }
+  }
+
+  // --------- software dead time: act on a measurement TRIM_MS old
+  buf[head] = temp;
+  head = (head + 1) % NBUF;
+  float measured = buf[head];
+
+  // --------- PI, direct acting, with anti-windup
+  float error = measured - SETPOINT;
+  float raw = 50.0 + Kc * (error + integral);
+  float clamped = constrain(raw, 0.0, 100.0);
+  if (raw == clamped) {                 // integrate only when not clamped
+    integral += error * (SAMPLE_MS / 1000.0) / TAU_S;
+  }
+  valvePct = clamped;
+  valve.write((int)(valvePct * 1.8));   // 0-100 % onto 0-180 degrees
+
+  // --------- HC-203: throttle the heat when the valve has run out
+  if (valvePct >= HC_TRIGGER) {
+    if (satSince == 0) satSince = now;
+  } else {
+    satSince = 0;
+  }
+  hcActive = HC_ENABLED && satSince != 0 && (now - satSince) >= HC_DELAY_MS;
+
+  // --------- disturbance heater: software PWM across one sample period,
+  // switched off in the fast path below so the loop never blocks
+  float watts = HEATER_W * heatFraction(elapsed);
+  if (hcActive) watts *= HC_CUT;
+  heaterOffAt = now + (uint32_t)(SAMPLE_MS * watts / HEATER_W);
+  if (heaterOffAt > now) digitalWrite(PIN_HEATER, HIGH);
+
+  // --------- log
+  Serial.print(elapsed / 1000.0, 2); Serial.print(',');
+  Serial.print(temp, 3);             Serial.print(',');
+  Serial.print(valvePct, 1);         Serial.print(',');
+  Serial.print(watts, 1);            Serial.print(',');
+  Serial.println(hcActive ? 1 : 0);
+
+  if (elapsed >= RUN_MS) {
+    digitalWrite(PIN_HEATER, LOW);
+    digitalWrite(PIN_STIRRER, LOW);
+    valve.write(0);
+    Serial.println(F("# run complete"));
+    while (true) { }
+  }
+}

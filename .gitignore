@@ -1,0 +1,17 @@
+# Office and OS leftovers
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Build and scratch
+*.log
+*.tmp
+/scratch/
