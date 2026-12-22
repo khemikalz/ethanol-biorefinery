@@ -50,11 +50,20 @@ const uint8_t PIN_STIRRER = 6;
 const float SETPOINT   = 32.00;   // degC
 const float TAU_S      = 154.1;   // s   open-loop time constant, MCp / (eps*C)
 const float THETA_S    = 3.762;   // s   dead time the rig must show
-const float KP_PROCESS = 0.0622;  // degC per % valve, at the CENTRE bath, 25.39 degC.
-                                  // It is 0.0889 on the 22.55 degC bath and 0.0355 on
-                                  // the 28.22 degC one, so Kc runs 115 / 165 / 288 %/degC
-                                  // at lambda = 3 theta.  An earlier version carried
-                                  // 0.1598, the gain at the superseded 15 degC level.
+// Factor B of the design: which bath this run uses.  SET THIS BEFORE EVERY RUN.
+//   0 = low, 22.55 degC    1 = centre, 25.39 degC    2 = high, 28.22 degC
+const uint8_t BATH_LEVEL = 1;
+
+// Process gain, degC per % valve, measured on each of the three baths.  It is
+// NOT one number: the cooling duty a fully open valve can remove falls as the
+// bath warms, so the same controller gain detunes the rig by a factor of 2.5
+// across factor B.  An earlier version of this firmware hard-coded the centre
+// value alone, which would have run the 22.55 and 28.22 degC corners at the
+// wrong Kc and loaded factor B with a tuning difference that the design says
+// is factor A.  Found by an outside review.  An older version still carried
+// 0.1598, the gain at the superseded 15 degC level.
+const float KP_BY_BATH[3] = { 0.0889, 0.0622, 0.0355 };
+const float BATH_C[3]     = { 22.55,  25.39,  28.22  };
 const uint32_t SAMPLE_MS = 250;   // controller sample time
 const uint16_t TRIM_MS   = 1250;  // software dead time: 3.762 s total - 2.513 s hardware
                                   // 5 samples exactly, which is why the water charge is 975 mL
@@ -111,11 +120,13 @@ void setup() {
   pinMode(PIN_STIRRER, OUTPUT);
   digitalWrite(PIN_STIRRER, HIGH);   // stirrer on for the whole run
 
-  Kc = TAU_S / (KP_PROCESS * (LAMBDA_MULT * THETA_S + THETA_S));
+  Kc = TAU_S / (KP_BY_BATH[BATH_LEVEL] * (LAMBDA_MULT * THETA_S + THETA_S));
   for (uint8_t i = 0; i < 8; i++) buf[i] = SETPOINT;
 
   Serial.println(F("# phase 6 bench fermenter analogue"));
-  Serial.print(F("# lambda/theta ")); Serial.print(LAMBDA_MULT, 1);
+  Serial.print(F("# bath ")); Serial.print(BATH_C[BATH_LEVEL], 2);
+  Serial.print(F(" degC  Kp ")); Serial.print(KP_BY_BATH[BATH_LEVEL], 4);
+  Serial.print(F(" degC/%\n# lambda/theta ")); Serial.print(LAMBDA_MULT, 1);
   Serial.print(F("  Kc ")); Serial.print(Kc, 2);
   Serial.print(F(" %/degC  tauI ")); Serial.print(TAU_S, 1);
   Serial.print(F(" s  HC-203 ")); Serial.println(HC_ENABLED ? F("on") : F("off"));

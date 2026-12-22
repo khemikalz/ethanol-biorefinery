@@ -74,7 +74,8 @@ part this design actually controls is steam: 26,560 Btu/gal against EPA's
 | EBITDA | $13.0M/yr, 7.06 % on investment |
 | Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 47.1 with the vacuum column |
 | With CO₂ capture | 21.0 gCO₂e/MJ — 78 % below, net of 2.0 MW of compression, and 45Q worth $12.3M/yr over twelve years |
-| NPV, P50 | −$83.1M without 45Q, −$0.6M with it: the credit only brings it to break even |
+| NPV, P50 | −$83.1M without 45Q, −$9.3M with it (IRR 9.1 %, P(loss) 54.2 %): the credit nearly closes the gap and does not close it, because capturing the CO₂ costs $1.45M/yr of compression power for twenty years while the credit runs twelve |
+| Uncosted | the vacuum column's 2.4 MW compressor and its 3.94 m shell, about $12.8M installed, and carbon-capture capital |
 
 ## Layout
 
@@ -173,9 +174,11 @@ materially wrong could not land on the published figure.
 It costs $0.53M/yr — $0.87M of fuel and power saved against $1.39M of revenue
 given up — and cuts 3.06 gCO₂e/MJ, which is $43 per tonne of CO₂e avoided
 against the $85/t that 45Q pays for capture. It needs no capital at all, where
-the vacuum beer column needs a new column and a vacuum system. It is not,
-though, a bigger lever than that column: at 37 % it buys a third of the
-column's 9.6 gCO₂e/MJ.
+the vacuum beer column needs a new column, a vacuum system and a compressor.
+Against that column it does better than an earlier version of this note
+allowed: the column saves 7.5 gCO₂e/MJ net of its compressor, not 9.6, so
+37 % wet buys about 40 % of it and 100 % wet, at 8.27, beats it outright —
+for no capital. But 100 % wet means no sales outside the truck radius.
 
 An earlier version of this calculation charged the plant freight — a 40-mile
 haul for wet against 400 for dried — and made wet sale look like a $5.6M/yr
