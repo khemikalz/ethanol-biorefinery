@@ -115,17 +115,25 @@ independent routes to the same numbers, which is how they check each other.
 Phase 6 designs a 975 mL stirred tank matched to the 2,000 m³ plant fermenter by
 one dimensionless group, θ/τ = 0.0244, so a 6.27 min run reproduces five hours
 of a 55 h batch driven by the plant's own computed heat-release curve. Ten runs
-of a 2² factorial fit in a 78 minute laboratory session, for a $359 bill of
+of a 2² factorial fit in a 93 minute laboratory session, for a $359 bill of
 materials.
 
 The apparatus has not been built. `docs/lab-article.pdf` is written in journal
 format with every response in two columns — a prediction from the model, and a
 blank for the measurement.
 
-The error budget divides into a part that varies run to run (0.061) and a part
-fixed by the hardware once built (0.058). Only the first falls as 1/√k, so
-running each corner twice — fourteen runs instead of ten — resolves the
-curvature that valve saturation produces, with no extra instrument.
+The cooling-water levels are matched to the plant by capacity ratio, not by
+what an ice bucket holds: the plant exchanger gives 100 % of peak duty at 22 °C
+and 40 % at 28 °C, and 22.6 and 28.2 °C put the bench coil at the same
+fractions of its 250 W heater peak. That mattered more than any instrument. At
+the old 15 and 24 °C levels — plant-equivalent 14.0 and 23.5 °C — the rig
+never reached the zero-margin condition the plant fails at, the curvature was
+twelve times smaller, and the error budget was dominated by cooling-water flow.
+At the matched levels bath drift dominates instead, so a $12 aquarium
+thermostat clears the curvature by 36 % at ten runs where a $45 rotameter
+manages 2 %. At these levels controller tuning no longer clears the threshold
+at all, which is the same verdict the virtual experiment reaches
+independently.
 
 ![Bench design](figures/07-bench-design.png)
 
@@ -145,6 +153,34 @@ design exactly as drawn, which sits right at that knee with no margin for
 warmer water.
 
 ![Virtual experiment](figures/09-virtual-experiment.png)
+
+## Water, and the cheapest carbon on the site
+
+Two things the process balance never counted.
+
+**The plant draws 7.8 times the water its process balance shows.** The process
+side needs 11,187 kg/hr of fresh make-up. The cooling tower needs 55,410, the
+boiler 17,783 and CIP 3,171, for an intake of 87,551 kg/hr — 386 gal/min, 183
+million gallons a year, 562 acre-feet. Take out the 14,626 kg/hr of blowdown,
+which is discharged rather than evaporated, and consumption is 3.05 gal of
+water per gallon of ethanol against the published survey average of 3.0. That
+agreement is the best independent check in the whole package: the draw is set
+almost entirely by the cooling duty, so a plant-wide heat balance that was
+materially wrong could not land on the published figure.
+
+**Selling 37 % of the distillers grains wet is the cheapest carbon available.**
+It costs $0.53M/yr — $0.87M of fuel and power saved against $1.39M of revenue
+given up — and cuts 3.06 gCO₂e/MJ, which is $43 per tonne of CO₂e avoided
+against the $85/t that 45Q pays for capture. It needs no capital at all, where
+the vacuum beer column needs a new column and a vacuum system. It is not,
+though, a bigger lever than that column: at 37 % it buys a third of the
+column's 9.6 gCO₂e/MJ.
+
+An earlier version of this calculation charged the plant freight — a 40-mile
+haul for wet against 400 for dried — and made wet sale look like a $5.6M/yr
+win. The USDA prices are plant gate, the buyer pays the haul, and the $29 per
+dry ton discount on wet grains already is the market's price for the shorter
+radius and the spoilage risk. Counting freight as well counts it twice.
 
 ## What is assumed, and what is open
 
