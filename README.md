@@ -35,7 +35,7 @@ a definition, so the weather is the test: at a 5 °F tower approach it needs a
 At the 1 % design wet bulb of 25.0 °C a tower makes 28 °C, where the same
 exchanger covers 40 % of peak duty and no PID setting recovers the batch. What
 saves it is HC-203, a constraint controller that cuts the NEXT vessel's charge
-before inoculation — 84 % at that condition — for 0.277 % of a year's output.
+before inoculation — 85 % at a 28 °C tower — for 0.269 % of a year’s output.
 
 **Heat integration buys carbon, not margin.** Across 200,000 correlated price
 draws, EBITDA correlates with the ethanol price at +0.730 and with the natural-gas price at only −0.050, below corn oil (+0.267) and DDGS (+0.190) and level with corn (−0.046). The exchanger

@@ -29,7 +29,7 @@
  * (3.367 -> 0.465 degC) but NOT its size and not its cost. On the plant the same
  * strategy cuts the peak only from 3.78 to 2.93 degC, because the charge of the next
  * vessel is a far weaker lever than the heat input of the one running, and the cost
- * there is forgone output, 0.277 % of a year.
+ * there is forgone output, 0.269 % of a year.
  *
  * Hardware
  *   D2   DS18B20 on a 4.7 kohm pull-up, 10 bit (0.125 degC, 188 ms)

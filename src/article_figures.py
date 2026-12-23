@@ -9,13 +9,8 @@ from matplotlib.patches import Circle, Rectangle, FancyArrow
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bench_rig as B
 
-try:
-    exec(open(os.environ["CS_PLUGINS"] + "/claude-science/skills/"
-              "sci-core-figure-style/kernel.py", "rb").read(), globals())
-except (KeyError, OSError):
-    print("figure helpers not loaded")
-    apply_figure_style = lambda **k: None
-    check_figure = lambda *a, **k: None
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _figstyle import apply_figure_style, check_figure
 
 W1C, PT = 3.3, 7          # one journal column
 
