@@ -23,8 +23,8 @@
  * THAT IS A STAND-IN, NOT THE PLANT'S LEVER. On the plant HC-203 does not
  * throttle anything during a batch - the heat comes from the yeast and there is
  * nothing to throttle. It reads the 24 h tower forecast and sets the NEXT
- * vessel's charge before inoculation: 100 % up to 27 degC supply, 94 % at 28,
- * 81 % at 29, 68 % at 30. Cutting the bench heater is the only lever a heated
+ * vessel's charge before inoculation: 100 % up to 26 degC supply, 98 % at 27,
+ * 84 % at 28, 71 % at 29, 57 % at 30. Cutting the bench heater is the only lever a heated
  * bath has, and it reproduces the SIGN and SIZE of the temperature benefit
  * (3.353 -> 0.433 degC) but not the cost, which on the plant is forgone output,
  * 0.134 % of a year. An earlier revision of this header said HC-203 throttles
@@ -168,7 +168,7 @@ void setup() {
   Serial.println(F("t_s,temp_C,valve_pct,heater_W,hc_active"));
 
   Serial.print(F("# settling: valve held at ")); Serial.print(valvePct, 2);
-  Serial.print(F(" %, heater off, until the tank is within "));
+  Serial.print(F(" %, heater at its first profile load, until the tank is within "));
   Serial.print(SETTLE_BAND, 2); Serial.print(F(" degC of setpoint for "));
   Serial.print(SETTLE_MS / 1000UL); Serial.println(F(" s"));
 
@@ -248,8 +248,16 @@ void loop() {
     } else {
       inBandSince = 0;
     }
-    heaterOffAt = 0;                    // heater stays off while settling
-    digitalWrite(PIN_HEATER, LOW);
+    // The heater runs at its FIRST PROFILE LOAD while the tank settles, not
+    // off.  With the heater off the loop settles to the valve position that
+    // balances zero load, a long way below VALVE_START, and the line above
+    // then writes THAT position into the integral - which is exactly the
+    // unbalanced start VALVE_START exists to remove.  Holding the first load
+    // (26.7 % of 250 W, 66.8 W) means the position the loop finds IS the
+    // balance point, and t = 0 is a true steady state.
+    float w0 = HEATER_W * heatFraction(0);
+    heaterOffAt = now + (uint32_t)(SAMPLE_MS * w0 / HEATER_W);
+    if (heaterOffAt > now) digitalWrite(PIN_HEATER, HIGH);
     return;
   }
 
