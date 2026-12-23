@@ -101,16 +101,21 @@ const float    SETTLE_BAND = 0.02;    // degC
 const uint32_t SETTLE_MS   = 60000UL; // 60 s inside the band
 
 // ------------------------------------------------- disturbance profile
-// Phase 2 fermentation heat, 0.5 to 5.5 hr of a 55 hr batch, as a fraction of
-// the peak, at 47.8 x real time (5.0 hr of profile in 376 s). 21 points,
+// Phase 2 fermentation heat, 0.5 to 7.0 hr of a 55 hr batch, as a fraction of
+// the peak, at 47.8 x real time (6.5 hr of profile in 489 s). 21 points,
 // linearly interpolated. An earlier revision said 46.6 x.
-const uint32_t RUN_MS   = 376000UL;  // 6.27 min, must be 32 bit
+// THE WINDOW ENDED AT 5.5 hr UNTIL 2026-12-23. The volumetric heat release
+// peaks at 6.60 hr, so that run stopped at 98.8 % of the peak and never saw
+// the turn, while the lab article said the peak was inside it. 7.0 hr puts
+// the peak and the turn in every run: the profile below reaches 1.0000 at
+// point 20 and comes back down. Found by an outside review.
+const uint32_t RUN_MS   = 489122UL;  // 8.15 min, must be 32 bit
 const uint16_t HEATER_W = 250;     // peak electrical watts
 const uint8_t  NPROF    = 21;
 const float PROFILE[NPROF] PROGMEM = {
-  0.2672f, 0.3267f, 0.3825f, 0.4368f, 0.4903f, 0.5431f, 0.5947f,
-  0.6448f, 0.6926f, 0.7377f, 0.7795f, 0.8176f, 0.8516f, 0.8815f,
-  0.9072f, 0.9289f, 0.9468f, 0.9612f, 0.9727f, 0.9816f, 0.9884f
+  0.2672f, 0.3437f, 0.4152f, 0.4850f, 0.5535f, 0.6200f, 0.6833f,
+  0.7421f, 0.7952f, 0.8419f, 0.8815f, 0.9141f, 0.9400f, 0.9599f,
+  0.9747f, 0.9853f, 0.9925f, 0.9970f, 0.9994f, 1.0000f, 0.9988f
 };
 
 // ------------------------------------------------- HC-203 constraint control

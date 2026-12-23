@@ -1,9 +1,8 @@
-import os
-try:
-    exec(open(os.environ["CS_PLUGINS"] + "/claude-science/skills/sci-core-figure-style/kernel.py","rb").read())
-except (KeyError, OSError):
-    print("figure helpers not loaded")
-    apply_figure_style = set_frame = panel_letter = goodness_arrow = check_figure = render_check = panel_crops = lambda *a, **k: {}
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(
+    globals().get("__file__", "x"))))
+from _figstyle import (apply_figure_style, check_figure, panel_letter,
+                       goodness_arrow, set_frame)
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
@@ -66,9 +65,11 @@ ax.text(xs[2] + 1.5, Y + BH/2 + 9.8, "CO\u2082  144,298 t/yr\n(biogenic, near pu
         ha="center", va="bottom", fontsize=PT, color=BL, linespacing=1.2)
 
 # fermenter cooling
-ax.text(xs[2] - 12.0, Y - 8.5, "5,993 kW\ncooling", ha="center", va="top",
+# The label sits LEFT of its arrow: centred under the arrow's tail it was
+# crossed by the arrow itself.
+ax.text(xs[2] - 14.5, Y - 11.0, "5,993 kW\ncooling", ha="right", va="center",
         fontsize=PT, color=BL, linespacing=1.2)
-arrow(xs[2] - 12.0, Y - 13.0, xs[2] - 4.0, Y - BH/2, color=BL)
+arrow(xs[2] - 13.0, Y - 13.0, xs[2] - 4.0, Y - BH/2, color=BL)
 
 # ---- co-product train, bottom row
 Y2 = 22
@@ -99,14 +100,14 @@ arrow(bx[2], Y2 + BH/2, bx[2], Y2 + BH/2 + 9, color=RD)
 ax.text(bx[2], Y2 + BH/2 + 9.8, "corn oil", ha="center", va="bottom",
         fontsize=PT, color=RD)
 arrow(bx[3] - BW/2, Y2, 2, Y2)
-ax.text(2, Y2 + 3.0, "DDGS", ha="left", va="bottom", fontsize=PT, color=INK)
+# Clear of the dryer block: at +3.0 it sat on the block's top-left corner.
+ax.text(2, Y2 + BH/2 + 1.5, "DDGS", ha="left", va="bottom", fontsize=PT, color=INK)
 
 # utility note
-ax.text(53, 46, "Steam to the two reboilers, 31,155 kW after the five-exchanger network;\n"
-                "the evaporators take a further 8,245 kW of steam, and the DDGS\n"
-                "dryer is DIRECTLY FIRED at 19,051 kW, not steam heated",
-        ha="center", va="center", fontsize=PT, color=GY, style="italic",
-        linespacing=1.3)
+# The full utility note used to sit on the drawing and collided with whichever
+# stream label it was moved next to. It is in the report's caption instead.
+ax.text(199, 98, "steam 31,155 kW + 8,245 kW;  dryer DIRECTLY FIRED 19,051 kW",
+        ha="right", va="top", fontsize=PT, color=GY, style="italic")
 
 fig.savefig("plant_bfd.png", dpi=400)
 check_figure(fig, "plant_bfd.png", final_width_in=W, min_pt=PT, bbox_inches=None)

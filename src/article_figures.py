@@ -91,7 +91,8 @@ def schematic(path="fig1_rig.png"):
 # ---------------------------------------------------------------- data
 Y = {lab: B.run(am, bm) for lab, _, _, am, bm in B.CORNERS}
 CTR = B.run(B.A_CT, B.B_CT)
-ROWS, S_IAE, S_MX = B.error_budget()
+ROWS, _, _ = B.error_budget()            # one-run sigmas, for the budget panel
+_, S_IAE, S_MX = B.error_budget(k=B.K_REP)   # the sigma the replicated design has
 EFF = B.effects(Y, "iae")
 LIM, CLIM = B.msfe(S_IAE, B.N_CTR), B.msce(S_IAE, B.N_CTR)
 K1 = float(np.mean([Y[r]["iae"] for r in Y]))

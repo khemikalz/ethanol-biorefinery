@@ -73,12 +73,12 @@ part this design actually controls is steam: 26,560 Btu/gal against EPA's
 | Fermentation | 5 × 2,489 m³, 32 °C, 55 h, peak 4.1 MW |
 | Energy, whole plant | 37,157 Btu/gal with the exchanger network; 26,014 with a vacuum beer column and its 2.44 MW overhead compressor. Benchmarks: EPA 2007 32,330, USDA 2015 29,421, 2021 industry average 26,307 |
 | Steam alone | 17,278 Btu/gal; 7,028 under vacuum. Not comparable to the line above — it excludes the DDGS dryer |
-| Total investment | $190.8M (Class 4, ±30 %), $3.82 per annual gallon. $7.1M of that came from a review: the cooling tower had been sized on one fermenter's 199 L/s rather than the plant's 895, and the molecular sieve priced on its 2,831 kg equilibrium capacity rather than the ~32,000 kg a 3.5 m bed holds |
-| EBITDA | $28.1M/yr, $0.5613/gal, 14.7 % on investment, 6.8 yr payback, on 23 Oct 2026 Iowa prices, with corn at the USDA plant input price of $4.37/bu |
+| Total investment | $193.0M (Class 4, ±30 %), $3.86 per annual gallon. $9.3M of that came from reviews: the cooling tower had been sized on one fermenter's 199 L/s rather than the plant's whole duty, then on a single 10 °C rise where phase 2 specifies a 5 °C one (1,038 L/s at each service's own rise); the molecular sieve was priced on its 2,831 kg equilibrium capacity rather than the ~32,000 kg a 3.5 m bed holds; and the fermenter was priced at 2,756 m³, a figure matching neither phase 2's 2,489 m³ working volume nor the 2,928 m³ vessel that holds it |
+| EBITDA | $28.0M/yr, $0.5600/gal, 14.5 % on investment, 6.9 yr payback, on 23 Oct 2026 Iowa prices, with corn at the USDA plant input price of $4.37/bu |
 | Carbon intensity | 54.6 gCO₂e/MJ — 43.1 % below the 96 gasoline baseline; 47.1 with the vacuum column |
 | With CO₂ capture | 21.0 gCO₂e/MJ — 78 % below, net of 2.0 MW of compression, and 45Q worth $12.3M/yr over twelve years |
-| NPV, P50 | +$9.7M without 45Q (IRR 10.7 %, P(loss) 46.0 %), +$83.4M with it (IRR 16.7 %, P(loss) 18.4 %). Capture compression costs $1.45M/yr for twenty years while the credit runs twelve, and the $85/t rate needs the §45Q(h) wage rules met — otherwise $17/t |
-| The price date | decides this more than the design. The same model: with the credit, Oct 2026 Iowa average +$83.4M, Iowa east +$63.2M, December 2026 +$6.6M; without it only the October average clears, at +$9.7M against −$10.6M and −$67.2M. A spot week is not an investment case; a forward strip is, and this project has none |
+| NPV, P50 | +$7.1M without 45Q (IRR 10.5 %, P(loss) 47.1 %), +$80.9M with it (IRR 16.4 %, P(loss) 19.2 %). Capture compression costs $1.45M/yr for twenty years while the credit runs twelve, and the $85/t rate needs the §45Q(h) wage rules met — otherwise $17/t |
+| The price date | decides this more than the design. The same model: with the credit, Oct 2026 Iowa average +$80.9M, Iowa east +$60.7M, December 2026 +$4.1M; without it only the October average clears, at +$7.1M against −$13.1M and −$69.7M. Charge the uncosted capture capital and December goes to −$20.1M to −$39.6M even WITH the credit, so the credit widens the range of weeks that work rather than covering them all. December is run across USDA's whole $1.50–1.89 Iowa range for that week, and its sign turns between $1.75 and $1.84. A spot week is not an investment case; a forward strip is, and this project has none |
 | Uncosted | the vacuum column's 2.44 MW compressor and its 3.92 m shell, $12.81M installed, and carbon-capture capital |
 
 ## Layout
@@ -119,9 +119,12 @@ independent routes to the same numbers, which is how they check each other.
 ## The bench apparatus
 
 Phase 6 designs a 975 mL stirred tank matched to the 2,000 m³ plant fermenter by
-one dimensionless group, θ/τ = 0.0244, so a 6.27 min run reproduces five hours
-of a 55 h batch driven by the plant's own computed heat-release curve. Ten runs
-of a 2² factorial fit in a 93 minute laboratory session, for a $398 bill of
+one dimensionless group, θ/τ = 0.0244, so an 8.15 min run reproduces 0.5 to
+7.0 hours of a 55 h batch driven by the plant's own computed heat-release
+curve. That window contains the heat peak at 6.60 h; an earlier revision ran
+only to 5.5 h, stopping at 98.8 % of the way up the curve while claiming the
+peak was inside. Fourteen runs of a 2² factorial — each corner twice,
+plus six centre points — take about 135 minutes, for a $398 bill of
 materials.
 
 The apparatus has not been built. `docs/lab-article.pdf` is written in journal
@@ -135,9 +138,13 @@ fractions of its 250 W heater peak. That mattered more than any instrument. At
 the old 15 and 24 °C levels — plant-equivalent 14.0 and 23.5 °C — the rig
 never reached the zero-margin condition the plant fails at, the curvature was
 twelve times smaller, and the error budget was dominated by cooling-water flow.
-At the matched levels bath drift dominates instead, so a $12 aquarium
-thermostat clears the curvature by 36 % at ten runs where a $45 rotameter
-manages 2 %. At these levels controller tuning no longer clears the threshold
+At the matched levels bath drift dominates instead. But the decisive change is
+not a purchase: carrying the run past the heat peak makes every run 30 % longer
+and raises the effects and their error together, and at ten runs the curvature
+clears on no apparatus at all. Running each corner twice clears it by 36 % on a
+thermostat and still by 14 % on a plain bucket, because the two largest terms in
+the budget — coil U and heater calibration — are fixed once the rig is
+built and only repetition reaches the rest. At these levels controller tuning no longer clears the threshold
 at all, which is the same verdict the virtual experiment reaches
 independently.
 
