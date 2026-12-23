@@ -24,11 +24,12 @@
  * throttle anything during a batch - the heat comes from the yeast and there is
  * nothing to throttle. It reads the 24 h tower forecast and sets the NEXT
  * vessel's charge before inoculation: 100 % up to 26 degC supply, 98 % at 27,
- * 84 % at 28, 71 % at 29, 57 % at 30. Cutting the bench heater is the only lever a heated
- * bath has, and it reproduces the SIGN and SIZE of the temperature benefit
- * (3.353 -> 0.433 degC) but not the cost, which on the plant is forgone output,
- * 0.134 % of a year. An earlier revision of this header said HC-203 throttles
- * the fermenter fill; it does not.
+ * 85 % at 28, 71 % at 29, 58 % at 30. Cutting the bench heater is the only lever a heated
+ * bath has, and it reproduces the SIGN and the MECHANISM of the temperature benefit
+ * (3.367 -> 0.465 degC) but NOT its size and not its cost. On the plant the same
+ * strategy cuts the peak only from 3.78 to 2.93 degC, because the charge of the next
+ * vessel is a far weaker lever than the heat input of the one running, and the cost
+ * there is forgone output, 0.277 % of a year.
  *
  * Hardware
  *   D2   DS18B20 on a 4.7 kohm pull-up, 10 bit (0.125 degC, 188 ms)

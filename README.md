@@ -45,8 +45,11 @@ carbon, not on this year's EBITDA.
 
 **The DDGS dryer decides the carbon intensity, and it was missing.** The energy
 ladder in this project was built on steam alone and left out the stillage
-evaporators and the DDGS dryer, which between them burn 27.9 MW — more than the
-reboilers. Counted properly, the plant uses 37,157 Btu/gal against 26,307 for
+evaporators and the DDGS dryer. As fuel they take 30.0 MW — 10.3 MW of boiler
+gas for the evaporators' steam and 19.7 MW fired directly in the dryer and its
+oxidizer — against 38.9 MW for all the column steam services. Not more than the
+columns, but 44 % of the plant's 68.9 MW of gas, and the dryer is the largest
+single direct-fired unit on the site. Counted properly, the plant uses 37,157 Btu/gal against 26,307 for
 the 2021 industry average across 60-plus dry mills, and its carbon intensity is
 54.6 gCO₂e/MJ against a 51.4 fleet average. **The design is 41 % above a modern
 plant on fuel and slightly worse than the fleet on carbon.** What recovers it is
